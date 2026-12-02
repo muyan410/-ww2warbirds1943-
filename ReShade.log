@@ -1,0 +1,126 @@
+21:10:34:234 [  524] | INFO  | Initializing crosire's ReShade version '6.8.0.2155' (64-bit) loaded from 'D:\Desktop\软件开发\fly-ww2\OPENGL32.dll' into 'D:\Desktop\软件开发\fly-ww2\ww2.exe' (0x483E0413) ...
+21:10:34:237 [  524] | INFO  | Registering hooks for 'user32.dll' ...
+21:10:34:243 [  524] | INFO  | > Libraries loaded.
+21:10:34:247 [  524] | INFO  | > Found 21 match(es). Installing ...
+21:10:34:300 [  524] | INFO  | Registering hooks for 'C:\WINDOWS\system32\dinput.dll' ...
+21:10:34:301 [  524] | INFO  | > Delayed.
+21:10:34:301 [  524] | INFO  | Registering hooks for 'C:\WINDOWS\system32\dinput8.dll' ...
+21:10:34:301 [  524] | INFO  | > Delayed.
+21:10:34:301 [  524] | INFO  | Registering hooks for 'C:\WINDOWS\system32\opengl32.dll' ...
+21:10:34:301 [  524] | INFO  | > Delayed until first call to an exported function.
+21:10:34:301 [  524] | INFO  | Registering hooks for 'openvr_api.dll' ...
+21:10:34:302 [  524] | INFO  | > Delayed.
+21:10:34:302 [  524] | INFO  | Initialized.
+21:10:34:349 [  524] | INFO  | Installing delayed hooks for 'C:\WINDOWS\system32\dinput8.dll' (Just loaded via LoadLibrary('C:\WINDOWS\SYSTEM32\dinput8.dll')) ...
+21:10:34:349 [  524] | INFO  | > Found 2 match(es). Installing ...
+21:10:34:416 [  524] | INFO  | Redirecting RegisterClassExW(lpWndClassEx = 000000E34E5FE6E0 { "GLFW3 Helper", style = 0x20 }) ...
+21:10:34:455 [  524] | INFO  | Redirecting RegisterClassExW(lpWndClassEx = 000000E34E5FDF60 { "GLFW30", style = 0x23 }) ...
+21:10:34:460 [  524] | INFO  | Redirecting wglChoosePixelFormat(hdc = FFFFFFFF910110A7, ppfd = 000000E34E5FDFA0) ...
+21:10:34:461 [  524] | INFO  | > Dumping pixel format descriptor:
+21:10:34:461 [  524] | INFO  |   +-----------------------------------------+-----------------------------------------+
+21:10:34:461 [  524] | INFO  |   | Name                                    | Value                                   |
+21:10:34:461 [  524] | INFO  |   +-----------------------------------------+-----------------------------------------+
+21:10:34:461 [  524] | INFO  |   | Flags                                   | 0x25                                    |
+21:10:34:461 [  524] | INFO  |   | ColorBits                               | 24                                      |
+21:10:34:462 [  524] | INFO  |   | DepthBits                               | 0                                       |
+21:10:34:462 [  524] | INFO  |   | StencilBits                             | 0                                       |
+21:10:34:462 [  524] | INFO  |   +-----------------------------------------+-----------------------------------------+
+21:10:34:462 [  524] | INFO  | Installing export hooks for 'C:\WINDOWS\system32\opengl32.dll' ...
+21:10:34:465 [  524] | INFO  | > Found 360 match(es). Installing ...
+21:10:36:416 [  524] | INFO  | Returning pixel format: 9
+21:10:36:417 [  524] | INFO  | Redirecting wglSetPixelFormat(hdc = FFFFFFFF910110A7, iPixelFormat = 9, ppfd = 000000E34E5FDFA0) ...
+21:10:36:418 [  524] | INFO  | Searching for add-ons (*.addon, *.addon64) in 'D:\Desktop\软件开发\fly-ww2' ...
+21:10:36:421 [  524] | INFO  | Redirecting wglCreateContext(hdc = FFFFFFFF910110A7) ...
+21:10:36:421 [  524] | INFO  | > Passing on to wglCreateLayerContext:
+21:10:36:421 [  524] | INFO  | Redirecting wglCreateLayerContext(hdc = FFFFFFFF910110A7, iLayerPlane = 0) ...
+21:10:36:597 [  524] | INFO  | Searching for add-ons (*.addon, *.addon64) in 'D:\Desktop\软件开发\fly-ww2' ...
+21:10:36:612 [  524] | INFO  | Redirecting wglDeleteContext(hglrc = 0000000000010000) ...
+21:10:36:693 [  524] | INFO  | Redirecting wglSetPixelFormat(hdc = 00000000050114BB, iPixelFormat = 41, ppfd = 000000E34E5FDE70) ...
+21:10:36:693 [  524] | INFO  | Searching for add-ons (*.addon, *.addon64) in 'D:\Desktop\软件开发\fly-ww2' ...
+21:10:36:694 [  524] | INFO  | Redirecting wglCreateContextAttribsARB(hdc = 00000000050114BB, hShareContext = 0000000000000000, piAttribList = 000000E34E5FDF10) ...
+21:10:36:694 [  524] | INFO  | Searching for add-ons (*.addon, *.addon64) in 'D:\Desktop\软件开发\fly-ww2' ...
+21:10:36:695 [  524] | INFO  | Requesting compatibility OpenGL context for version 3.3.
+21:10:36:695 [  524] | INFO  | > Replacing requested version with 4.3.
+21:10:36:695 [  524] | INFO  | Redirecting wglCreateLayerContext(hdc = 00000000050114BB, iLayerPlane = 0) ...
+21:10:36:700 [  524] | INFO  | Searching for add-ons (*.addon, *.addon64) in 'D:\Desktop\软件开发\fly-ww2' ...
+21:10:36:702 [  524] | INFO  | Resizing device context 00000000050114BB to 1280x720 ...
+21:10:36:708 [  524] | INFO  | Running on NVIDIA GeForce GTX 1660 Ti/PCIe/SSE2.
+21:10:38:480 [  524] | INFO  | Recreated runtime environment on runtime 0000022B4011B660 ('D:\Desktop\软件开发\fly-ww2\ReShade.ini').
+21:10:38:497 [22688] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Vignette.fx' in 0.013000 s.
+21:10:38:497 [13408] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\Daltonize.fx' in 0.013000 s.
+21:10:38:497 [20264] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Curves.fx' in 0.013000 s.
+21:10:38:497 [ 6988] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Cartoon.fx' in 0.012000 s.
+21:10:38:497 [11084] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\FilmGrain.fx' in 0.013000 s.
+21:10:38:497 [17720] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Technicolor2.fx' in 0.013000 s.
+21:10:38:497 [20656] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\ColorMatrix.fx' in 0.012000 s.
+21:10:38:497 [21316] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\LUT.fx' in 0.012000 s.
+21:10:38:497 [ 2944] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Monochrome.fx' in 0.012000 s.
+21:10:38:497 [23592] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Levels.fx' in 0.012000 s.
+21:10:38:500 [20264] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\DPX.fx' in 0.002000 s.
+21:10:38:500 [22688] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\UIMask.fx' in 0.002000 s.
+21:10:38:500 [17720] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Tonemap.fx' in 0.002000 s.
+21:10:38:501 [23592] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\LiftGammaGain.fx' in 0.002000 s.
+21:10:38:501 [ 6988] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\CAS.fx' in 0.003000 s.
+21:10:38:501 [13408] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\Deband.fx' in 0.003000 s.
+21:10:38:502 [20656] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Compare.fx' in 0.003000 s.
+21:10:38:502 [21316] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\ASCII.fx' in 0.004000 s.
+21:10:38:502 [17720] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Vibrance.fx' in 0.002000 s.
+21:10:38:503 [20264] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\FakeHDR.fx' in 0.002000 s.
+21:10:38:503 [ 6988] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\ChromaticAberration.fx' in 0.002000 s.
+21:10:38:504 [23592] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\LumaSharpen.fx' in 0.003000 s.
+21:10:38:504 [11084] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\FXAA.fx' in 0.006000 s.
+21:10:38:505 [21316] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Border.fx' in 0.002000 s.
+21:10:38:505 [ 2944] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Nostalgia.fx' in 0.006000 s.
+21:10:38:505 [13408] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\DisplayDepth.fx' in 0.003000 s.
+21:10:38:507 [11084] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Layer.fx' in 0.002000 s.
+21:10:38:507 [18736] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\SMAA.fx' in 0.022000 s.
+21:10:38:507 [ 2944] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Sepia.fx' in 0.001000 s.
+21:10:38:507 [20656] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\CRT.fx' in 0.004000 s.
+21:10:38:513 [18736] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Splitscreen.fx' in 0.005000 s.
+21:10:38:515 [18736] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Technicolor.fx' in 0.001000 s.
+21:10:39:480 [  524] | WARN  | Preset 'D:\Desktop\软件开发\fly-ww2\WW2Preset.ini' uses unknown technique 'MXAO@MXAO.fx'.
+21:10:39:480 [  524] | WARN  | Preset 'D:\Desktop\软件开发\fly-ww2\WW2Preset.ini' uses unknown technique 'DepthHaze@DepthHaze.fx'.
+21:10:39:481 [  524] | WARN  | Preset 'D:\Desktop\软件开发\fly-ww2\WW2Preset.ini' uses unknown technique 'Colorfulness@Colorfulness.fx'.
+21:10:54:290 [  524] | INFO  | Destroyed runtime environment on runtime 0000022B4011B660 ('D:\Desktop\软件开发\fly-ww2\ReShade.ini').
+21:11:13:155 [  524] | INFO  | Resizing device context 00000000050114BB to 1280x720 ...
+21:11:13:157 [  524] | INFO  | Recreated runtime environment on runtime 0000022B4011B660 ('D:\Desktop\软件开发\fly-ww2\ReShade.ini').
+21:11:13:168 [11136] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\Daltonize.fx' in 0.001000 s.
+21:11:13:168 [11164] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\LUT.fx' in 0.001000 s.
+21:11:13:168 [ 1208] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\ColorMatrix.fx' in 0.001000 s.
+21:11:13:168 [  876] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Cartoon.fx' in 0.001000 s.
+21:11:13:169 [23844] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\FilmGrain.fx' in 0.001000 s.
+21:11:13:169 [11528] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Levels.fx' in 0.002000 s.
+21:11:13:169 [ 5284] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Curves.fx' in 0.002000 s.
+21:11:13:170 [19848] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Monochrome.fx' in 0.002000 s.
+21:11:13:170 [16108] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Technicolor2.fx' in 0.002000 s.
+21:11:13:170 [23564] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Vignette.fx' in 0.002000 s.
+21:11:13:171 [11136] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\Deband.fx' in 0.002000 s.
+21:11:13:171 [11528] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\LiftGammaGain.fx' in 0.001000 s.
+21:11:13:171 [  876] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\CAS.fx' in 0.002000 s.
+21:11:13:172 [11164] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\ASCII.fx' in 0.002000 s.
+21:11:13:172 [ 1208] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Compare.fx' in 0.002000 s.
+21:11:13:173 [ 5284] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\DPX.fx' in 0.002000 s.
+21:11:13:173 [16108] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Tonemap.fx' in 0.002000 s.
+21:11:13:173 [23564] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\UIMask.fx' in 0.002000 s.
+21:11:13:174 [  876] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\ChromaticAberration.fx' in 0.002000 s.
+21:11:13:174 [11164] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Border.fx' in 0.002000 s.
+21:11:13:175 [11136] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\DisplayDepth.fx' in 0.004000 s.
+21:11:13:175 [11528] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\LumaSharpen.fx' in 0.003000 s.
+21:11:13:176 [16108] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Vibrance.fx' in 0.002000 s.
+21:11:13:176 [23844] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\FXAA.fx' in 0.007000 s.
+21:11:13:177 [ 5284] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\FakeHDR.fx' in 0.004000 s.
+21:11:13:178 [19848] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Nostalgia.fx' in 0.007000 s.
+21:11:13:178 [ 1208] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\CRT.fx' in 0.007000 s.
+21:11:13:179 [19848] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Sepia.fx' in 0.001000 s.
+21:11:13:180 [23844] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Layer.fx' in 0.004000 s.
+21:11:13:181 [ 9984] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\SMAA.fx' in 0.014000 s.
+21:11:13:183 [ 9984] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Splitscreen.fx' in 0.001000 s.
+21:11:13:186 [ 9984] | INFO  | Successfully compiled 'D:\Desktop\软件开发\fly-ww2\reshade-shaders\Shaders\SweetFX\Technicolor.fx' in 0.002000 s.
+21:11:13:415 [  524] | WARN  | Preset 'D:\Desktop\软件开发\fly-ww2\WW2Preset.ini' uses unknown technique 'MXAO@MXAO.fx'.
+21:11:13:415 [  524] | WARN  | Preset 'D:\Desktop\软件开发\fly-ww2\WW2Preset.ini' uses unknown technique 'DepthHaze@DepthHaze.fx'.
+21:11:13:415 [  524] | WARN  | Preset 'D:\Desktop\软件开发\fly-ww2\WW2Preset.ini' uses unknown technique 'Colorfulness@Colorfulness.fx'.
+21:19:34:444 [  524] | INFO  | Redirecting wglDeleteContext(hglrc = 0000000000020000) ...
+21:19:34:457 [  524] | INFO  | Destroyed runtime environment on runtime 0000022B4011B660 ('D:\Desktop\软件开发\fly-ww2\ReShade.ini').
+21:19:34:913 [  524] | INFO  | Exiting ...
+21:19:34:913 [  524] | INFO  | Uninstalling 555 hook(s) ...
+21:19:35:948 [  524] | INFO  | Finished exiting.
