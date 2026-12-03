@@ -1,0 +1,71 @@
+# ⚠️ 获批之后才启用。现在放着不会影响 build.yml。
+# 先在 SignPath 里建 test-signing 策略跑通，再把 secret 切成 release-signing。
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  sign:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-binutils
+
+      - name: Build from source
+        shell: cmd
+        run: build.bat
+
+      - name: Assemble unsigned package
+        shell: bash
+        run: |
+          mkdir -p dist/WW2Warbirds1943/fallback
+          cp ww2.exe ww2net.dll ww2gfx.dll dist/WW2Warbirds1943/
+          cp third_party/bin/glew32.dll third_party/bin/glfw3.dll dist/WW2Warbirds1943/
+          cp third_party/opengl-fallback/*.dll dist/WW2Warbirds1943/fallback/
+          cp README.md LICENSE THIRD_PARTY_NOTICES.md CODE_SIGNING_POLICY.md PRIVACY.md dist/WW2Warbirds1943/
+
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: unsigned-package
+          path: dist/WW2Warbirds1943/
+
+      - name: Submit signing request
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORG_ID }}
+          project-slug: ${{ secrets.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ secrets.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.upload.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Verify signatures
+        shell: pwsh
+        run: |
+          foreach ($f in 'ww2.exe','ww2net.dll','ww2gfx.dll') {
+            $s = Get-AuthenticodeSignature ".\signed\$f"
+            if ($s.Status -ne 'Valid') { throw "$f : $($s.Status)" }
+            if ($s.SignerCertificate.Subject -notmatch 'SignPath Foundation') {
+              throw "$f : unexpected publisher"
+            }
+          }
+
+      - name: Publish to Releases
+        shell: bash
+        run: gh release create "$GITHUB_REF_NAME" signed/* --title "$GITHUB_REF_NAME" --notes "See CODE_SIGNING_POLICY.md and PRIVACY.md. Free code signing provided by SignPath.io, certificate by SignPath Foundation."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
