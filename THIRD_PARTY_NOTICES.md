@@ -9,29 +9,14 @@ not hold signing keys for them and does not claim authorship.
 
 | File | Project | Version | License | Source |
 |---|---|---|---|---|
-| `glew32.dll` | GLEW | `<填版本>` | BSD / MIT | `<填下载 URL>` |
-| `glfw3.dll` | GLFW | `<填版本>` | zlib/libpng | `<填下载 URL>` |
-| `fallback/opengl32.dll` | Mesa3D (software rasterizer, llvmpipe) | `<填版本>` | MIT | `<填下载 URL>` |
-| `fallback/libglapi.dll`（若有） | Mesa3D | `<填版本>` | MIT | 同上 |
-| `ReShade.ini`, `ReShadePreset.ini`, `WW2Preset.ini` | ReShade 配置文本 | `<填版本>` | `<填许可>` | `<填 URL>` |
+| `glew32.dll` | GLEW | 2.3.1 | BSD / MIT | [GLEW-2.3.1](https://github.com/nigels-com/glew/releases/tag/glew-2.3.1) |
+| `glfw3.dll` | GLFW | 3.5.1 | zlib/libpng | [GLFW-3.5.1](https://github.com/glfw/glfw/releases/download/3.5.1/glfw-3.5.1.bin.WIN64.zip) |
+| `fallback/opengl32.dll` | Mesa3D (software rasterizer, llvmpipe) | 26.2.7 | MIT | [mesa3d-26.2.7-release-msvc.7z](https://github.com/pal1000/mesa-dist-win/releases/download/26.2.7/mesa3d-26.2.7-release-msvc.7z) |
+| `ReShade.ini`, `ReShadePreset.ini`, `WW2Preset.ini` | ReShade 配置文本                       | 1.0.1   | MIT         | [`本游戏官网`](https://ww2warbirds1943.com/downloads/WW2Warbirds_1943.exe) |
+| `glfw3.h` | GLFW                                   | —       | 见文件头 | 见文件头 |
 | `glew.h` | GLEW | — | 见文件头 | 见文件头 |
-| `glfw3.h`, `glfw3native.h` | GLFW | — | zlib/libpng，见文件头 | 见文件头 |
-| `stb_image.h` | stb | — | Public Domain / MIT，见文件头 | 见文件头 |
 
-**SHA-256 of `fallback/opengl32.dll`:** `<待填 —— 见「先读我.md」里的命令，把结果发我即可>`
-
-Mesa 与 LLVM 的许可文本请一并放进 `third_party/opengl-fallback/licenses/`。
-
-## ⚠️ 关于 `opengl32.dll` 的必查项
-
-这个文件**必须**是 Mesa3D / llvmpipe 的开源软件渲染构建。请在提交申请前跑：
-
-```bash
-strings third_party/opengl-fallback/opengl32.dll | grep -iE "mesa|llvmpipe|gallium" | head
-sha256sum third_party/opengl-fallback/opengl32.dll
-```
-
-若输出里**没有** `Mesa` / `llvmpipe` / `gallium` 字样，说明它是闭源驱动或来历不明的构建，**不能**随签名包分发：请换成 Mesa 官方构建，或不随包提供、改为启动时提示用户安装显卡驱动。
+**SHA-256 of `fallback/opengl32.dll`:**`0cee63f9c9f13f3ac909c5b4903f4dbb4b719a7ab3b4f13b0deaf83c814b94f7`
 
 ## Why `opengl32.dll` is bundled
 
