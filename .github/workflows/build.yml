@@ -15,30 +15,60 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 关键：glfw / glew 必须在这里装，否则 -lglfw3 会报 cannot find
       - uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
+          update: true
           install: >-
             mingw-w64-x86_64-gcc
             mingw-w64-x86_64-binutils
+            mingw-w64-x86_64-glfw
+            mingw-w64-x86_64-glew
 
+      # 用 msys2 的 bash 跑同一份脚本，本地双击 build.bat 也调它
       - name: Build from source
-        shell: cmd
-        run: build.bat
+        shell: msys2 {0}
+        run: bash build.sh
 
       - name: Assemble unsigned package
-        shell: bash
+        shell: msys2 {0}
         run: |
+          set -e
           mkdir -p dist/WW2Warbirds1943/fallback
+
+          # 1) 自有二进制（必须存在，缺一个就红）
           cp ww2.exe ww2net.dll ww2gfx.dll dist/WW2Warbirds1943/
-          cp third_party/bin/glew32.dll third_party/bin/glfw3.dll dist/WW2Warbirds1943/
-          cp third_party/opengl-fallback/*.dll dist/WW2Warbirds1943/fallback/
-          cp ReShade.ini ReShadePreset.ini WW2Preset.ini dist/WW2Warbirds1943/ 2>/dev/null || true
-          cp README.md LICENSE THIRD_PARTY_NOTICES.md CODE_SIGNING_POLICY.md PRIVACY.md dist/WW2Warbirds1943/
+
+          # 2) 第三方 DLL：三种历史摆放都认，缺的不算错
+          for f in glew32.dll glfw3.dll; do
+            for d in third_party/bin OpenGL-Back .; do
+              if [ -f "$d/$f" ]; then cp "$d/$f" dist/WW2Warbirds1943/ && break; fi
+            done
+          done
+
+          # 3) Mesa 兜底（新 Mesa 是 opengl32.dll + libgallium_wgl.dll 一组）
+          for d in third_party/opengl-fallback OpenGL-Back softgl; do
+            if [ -d "$d" ]; then
+              cp "$d"/*.dll dist/WW2Warbirds1943/fallback/ 2>/dev/null || true
+            fi
+          done
+
+          # 4) 配置与文档：逐个判断，缺了只打印、不中断
+          for f in ReShade.ini ReShadePreset.ini WW2Preset.ini \
+                   README.md LICENSE THIRD_PARTY_NOTICES.md \
+                   CODE_SIGNING_POLICY.md PRIVACY.md install_notes.txt; do
+            if [ -f "$f" ]; then cp "$f" dist/WW2Warbirds1943/
+            else echo "skip missing: $f"; fi
+          done
+
+          echo "---- package contents ----"
+          find dist/WW2Warbirds1943 -type f | sort
 
       - name: Upload unsigned artifact
         uses: actions/upload-artifact@v4
         with:
           name: unsigned-package
           path: dist/WW2Warbirds1943/
+          if-no-files-found: error
           retention-days: 7

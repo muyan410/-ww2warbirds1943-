@@ -52,6 +52,7 @@ used for release signing.
 | `ww2.exe` | ✅ | built from `ww2.c` in this repository |
 | `ww2net.dll` | ✅ | built from `ww2net.c` in this repository |
 | `ww2gfx.dll` | ✅ | built from `ww2gfx.c` in this repository |
+| `WW2Warbirds_1943.exe` (Inno Setup installer) | ⏳ planned | built from `setup.iss`; the ISCC step is not yet in `build.yml` and will be added before the first signing request |
 | `glew32.dll`, `glfw3.dll` | ❌ | upstream OSS binaries, unmodified and unsigned |
 | `fallback/opengl32.dll` (Mesa) | ❌ | upstream OSS compatibility fallback, unsigned |
 | `*.ini`, `*.h`, `LICENSE`, notices | ❌ | non-executable files |
@@ -98,9 +99,14 @@ SDKs are integrated.
 
 The full disclosure, including the currently deployed server endpoints, is
 published at https://ww2warbirds1943.com/privacy.html and mirrored in
-[PRIVACY.md](PRIVACY.md), and is linked from the download page. The in-client
-notice shown at install / first use and the option to play without connecting
-are part of that policy.
+[PRIVACY.md](PRIVACY.md), and is linked from the download page.
+
+The installer displays the same policy text on its information page
+(`InfoBeforeFile=install_notes.txt`) **before any file is written** and requires
+explicit acceptance; declining terminates the setup without writing anything to
+the game directory. The installer also offers an optional "offline only" choice
+that writes `network.offline=1` to `config.ini`, which the client reads before
+attempting any connection. No age-specific wording is used.
 
 ## Reporting a problem with a signed file
 
